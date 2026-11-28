@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-// Fallback page shown when the route does not match any known path.
 function NotFoundPage() {
   return (
     <div className="min-h-screen bg-cream flex flex-col items-center justify-center px-6 text-center">

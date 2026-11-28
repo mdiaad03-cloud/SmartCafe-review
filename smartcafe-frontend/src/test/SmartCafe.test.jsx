@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import QRCode from "qrcode";
 import jsQR from "jsqr";
 import ProductCard from "../components/ProductCard/ProductCard";
@@ -9,7 +9,6 @@ import DashboardOrders from "../components/DashboardOrders/DashboardOrders";
 import PaymentMock from "../components/PaymentMock/PaymentMock";
 import MenuPage from "../pages/MenuPage";
 import BookingPage from "../pages/BookingPage";
-import { SessionProvider } from "../context/SessionContext";
 import * as menuService from "../services/menuService";
 import * as tableService from "../services/tableService";
 import * as cartService from "../services/cartService";
@@ -18,14 +17,9 @@ vi.mock("../services/menuService");
 vi.mock("../services/tableService");
 vi.mock("../services/cartService");
 vi.mock("../services/bookingService");
-// Helper to inspect current URL search params inside tests.
-function LocationDisplay() {
-  const location = useLocation();
-  return <div data-testid="location">{location.pathname}{location.search}</div>;
-}
 describe("Smart Cafe Frontend Tests", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     localStorage.clear();
   });
   it("ProductCard renders drink info, badge, and calls onAddToCart", () => {
@@ -51,31 +45,53 @@ describe("Smart Cafe Frontend Tests", () => {
     expect(screen.getByText("18 EGP")).toBeInTheDocument();
     expect(screen.getByText("168 EGP")).toBeInTheDocument();
   });
-  it("MenuPage shows loading, error, and not-found status states", async () => {
+  it("MenuPage shows loading and not-found status states", async () => {
     menuService.getCategories.mockReturnValue(new Promise(() => {}));
     menuService.getMenuItems.mockReturnValue(new Promise(() => {}));
     render(
-      <SessionProvider>
-        <MemoryRouter initialEntries={["/"]}>
-          <MenuPage />
-        </MemoryRouter>
-      </SessionProvider>
+      <MemoryRouter initialEntries={["/"]}>
+        <MenuPage
+          session={null}
+          onSaveSession={vi.fn()}
+          customerName=""
+          onSaveCustomerName={vi.fn()}
+          onCartCountChange={vi.fn()}
+          activeCategory="All"
+          onSelectCategory={vi.fn()}
+          searchQuery=""
+          onSearchChange={vi.fn()}
+        />
+      </MemoryRouter>
     );
     expect(screen.getByText("Loading menu...")).toBeInTheDocument();
     menuService.getCategories.mockRejectedValueOnce({ response: { status: 404 } });
-    menuService.getMenuItems.mockResolvedValueOnce([]);
     render(
-      <SessionProvider>
-        <MemoryRouter initialEntries={["/table/bad-token"]}>
-          <Routes>
-            <Route path="/table/:qrToken" element={<MenuPage />} />
-          </Routes>
-        </MemoryRouter>
-      </SessionProvider>
+      <MemoryRouter initialEntries={["/table/bad-token"]}>
+        <Routes>
+          <Route
+            path="/table/:qrToken"
+            element={
+              <MenuPage
+                session={null}
+                onSaveSession={vi.fn()}
+                customerName=""
+                onSaveCustomerName={vi.fn()}
+                onCartCountChange={vi.fn()}
+                activeCategory="All"
+                onSelectCategory={vi.fn()}
+                searchQuery=""
+                onSearchChange={vi.fn()}
+              />
+            }
+          />
+        </Routes>
+      </MemoryRouter>
     );
     await waitFor(() => expect(screen.getByText("Table QR code not found.")).toBeInTheDocument());
   });
-  it("MenuPage updates category filter in URL and resolves QR flow", async () => {
+  it("MenuPage resolves QR flow and triggers category handler", async () => {
+    const onSaveSession = vi.fn();
+    const onSelectCategory = vi.fn();
     menuService.getCategories.mockResolvedValue([{ id: 1, name: "Coffee" }]);
     menuService.getMenuItems.mockResolvedValue([
       { id: 1, name: "Iced Spanish Latte", price: 85, category: { id: 1, name: "Coffee" } },
@@ -84,19 +100,38 @@ describe("Smart Cafe Frontend Tests", () => {
     tableService.startSession.mockResolvedValue({ id: 99, status: "ACTIVE" });
     cartService.getCart.mockResolvedValue([]);
     render(
-      <SessionProvider>
-        <MemoryRouter initialEntries={["/table/tok-4"]}>
-          <Routes>
-            <Route path="/table/:qrToken" element={<><MenuPage /><LocationDisplay /></>} />
-          </Routes>
-        </MemoryRouter>
-      </SessionProvider>
+      <MemoryRouter initialEntries={["/table/tok-4"]}>
+        <Routes>
+          <Route
+            path="/table/:qrToken"
+            element={
+              <MenuPage
+                session={null}
+                onSaveSession={onSaveSession}
+                customerName=""
+                onSaveCustomerName={vi.fn()}
+                onCartCountChange={vi.fn()}
+                activeCategory="All"
+                onSelectCategory={onSelectCategory}
+                searchQuery=""
+                onSearchChange={vi.fn()}
+              />
+            }
+          />
+        </Routes>
+      </MemoryRouter>
     );
     await waitFor(() => expect(screen.getByText("Iced Spanish Latte")).toBeInTheDocument());
-    expect(tableService.getTableByToken).toHaveBeenCalledWith("tok-4", expect.anything());
-    expect(tableService.startSession).toHaveBeenCalledWith(4, expect.anything());
+    expect(tableService.getTableByToken).toHaveBeenCalledWith("tok-4");
+    expect(tableService.startSession).toHaveBeenCalledWith(4);
+    expect(onSaveSession).toHaveBeenCalledWith({
+      sessionId: 99,
+      tableId: 4,
+      tableNumber: 4,
+      qrToken: "tok-4",
+    });
     fireEvent.click(screen.getByRole("button", { name: "Coffee" }));
-    expect(screen.getByTestId("location").textContent).toBe("/table/tok-4?category=Coffee");
+    expect(onSelectCategory).toHaveBeenCalledWith("Coffee");
   });
   it("BookingPage searches free tables and confirms a booking", async () => {
     bookingService.getBookings.mockResolvedValue([]);

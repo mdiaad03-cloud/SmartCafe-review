@@ -1,4 +1,3 @@
-// Horizontal row of category filter pills with "All drinks" first.
 function CategoryPills({ categories, activeCategory, onSelectCategory }) {
   return (
     <div className="flex flex-wrap items-center gap-2.5 mb-6">

@@ -1,6 +1,8 @@
 package com.smartcafe.smartcafe.service;
-import java.time.*;
-import java.util.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import com.smartcafe.smartcafe.model.Booking;
 import com.smartcafe.smartcafe.model.CafeTable;
@@ -15,6 +17,16 @@ public class BookingServiceImpl implements BookingService{
     @Override
     public Booking createBooking(Integer tableId, Booking booking){
         CafeTable cafeTable=cafeTableRepository.findById(tableId).orElseThrow(()->new RuntimeException("Table not found"));
+        if(cafeTable.getSeats()<booking.getPartySize()){
+            throw new RuntimeException("Party size exceeds table seats");
+        }
+        if(booking.getStartTime()!=null && booking.getEndTime()!=null && !booking.getStartTime().isBefore(booking.getEndTime())){
+            throw new RuntimeException("Invalid booking time range");
+        }
+        boolean overlap=bookingRepository.existsByCafeTableIdAndBookingDateAndStatusAndStartTimeLessThanAndEndTimeGreaterThan(tableId, booking.getBookingDate(), "CONFIRMED", booking.getEndTime(), booking.getStartTime());
+        if(overlap){
+            throw new RuntimeException("Table already booked for this time");
+        }
         booking.setCafeTable(cafeTable);
         booking.setStatus("CONFIRMED");
         return bookingRepository.save(booking);
@@ -31,23 +43,11 @@ public class BookingServiceImpl implements BookingService{
     }
     @Override
     public List<CafeTable> getAvailableTables(LocalDate date, LocalTime startTime, LocalTime endTime, int partySize){
-        List<CafeTable> allTables=cafeTableRepository.findAll();
-        List<Booking> allBookings=bookingRepository.findAll();
+        List<CafeTable> tables=cafeTableRepository.findBySeatsGreaterThanEqual(partySize);
         List<CafeTable> available=new ArrayList<>();
-        for(CafeTable table:allTables){
-            if(table.getSeats()<partySize){
-                continue;
-            }
-            boolean busy=false;
-            for(Booking b:allBookings){
-                if(b.getCafeTable()!=null && b.getCafeTable().getId().equals(table.getId()) && "CONFIRMED".equals(b.getStatus()) && date.equals(b.getBookingDate())){
-                    if(startTime.isBefore(b.getEndTime()) && endTime.isAfter(b.getStartTime())){
-                        busy=true;
-                        break;
-                    }
-                }
-            }
-            if(!busy){
+        for(CafeTable table:tables){
+            boolean overlap=bookingRepository.existsByCafeTableIdAndBookingDateAndStatusAndStartTimeLessThanAndEndTimeGreaterThan(table.getId(), date, "CONFIRMED", endTime, startTime);
+            if(!overlap){
                 available.add(table);
             }
         }

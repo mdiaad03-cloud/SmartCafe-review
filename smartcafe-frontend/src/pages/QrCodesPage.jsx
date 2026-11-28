@@ -3,32 +3,24 @@ import { QRCodeCanvas } from "qrcode.react";
 import { getTables } from "../services/tableService";
 import Section from "../components/ui/Section";
 import Button from "../components/ui/Button";
-// Printable QR code sheet for every cafe table with PNG download.
 function QrCodesPage() {
   const [status, setStatus] = useState("loading");
   const [tables, setTables] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const publicUrl = import.meta.env.VITE_PUBLIC_URL || "http://localhost:5173";
   useEffect(() => {
-    const controller = new AbortController();
-    // Loads all tables from the backend.
     async function loadTables() {
       try {
-        const data = await getTables(controller.signal);
+        const data = await getTables();
         setTables(data);
         setStatus("success");
-      } catch (err) {
-        if (err.name === "CanceledError" || err.name === "AbortError") {
-          return;
-        }
+      } catch {
         setErrorMessage("Could not load cafe tables.");
         setStatus("error");
       }
     }
     loadTables();
-    return () => controller.abort();
   }, []);
-  // Downloads the QR canvas for a specific table as a PNG file.
   function handleDownloadPng(tableNumber) {
     const canvas = document.getElementById(`qr-table-${tableNumber}`);
     if (!canvas) {
@@ -70,7 +62,7 @@ function QrCodesPage() {
                   <span className="text-xs font-bold uppercase tracking-wider text-coral mb-1">
                     Table {table.number}
                   </span>
-                  <p className="text-xs text-muted mb-4">{table.seats} seats · {table.status}</p>
+                  <p className="text-xs text-muted mb-4">{table.seats} seats Â· {table.status}</p>
                   <div className="p-3 bg-cream rounded-2xl mb-4">
                     <QRCodeCanvas id={`qr-table-${table.number}`} value={targetUrl} size={180} includeMargin />
                   </div>

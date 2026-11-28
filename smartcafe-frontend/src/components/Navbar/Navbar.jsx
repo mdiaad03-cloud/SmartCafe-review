@@ -1,5 +1,4 @@
 import { Link, NavLink } from "react-router-dom";
-// Top navigation bar with brand logo, route links, live table badge, and order count.
 function Navbar({ tableNumber, cartCount = 0 }) {
   return (
     <header className="bg-cream py-4">
@@ -34,7 +33,7 @@ function Navbar({ tableNumber, cartCount = 0 }) {
         <div className="flex items-center gap-2">
           <div className="inline-flex items-center gap-2 rounded-full bg-ink text-white text-xs font-medium px-3 py-2">
             <span className="w-2 h-2 rounded-full bg-live" />
-            <span>{tableNumber ? `Table ${tableNumber} · Live` : "No table"}</span>
+            <span>{tableNumber ? `Table ${tableNumber} Â· Live` : "No table"}</span>
           </div>
           <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-white text-xs font-medium px-3.5 py-2">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -42,7 +41,7 @@ function Navbar({ tableNumber, cartCount = 0 }) {
               <path d="M3 6h18" />
               <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
-            <span>Table order · {cartCount}</span>
+            <span>Table order Â· {cartCount}</span>
           </div>
         </div>
       </div>

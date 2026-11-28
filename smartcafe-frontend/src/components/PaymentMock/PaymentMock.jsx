@@ -2,7 +2,6 @@ import { useState } from "react";
 import Button from "../ui/Button";
 import Badge from "../ui/Badge";
 const PAYMENT_METHODS = ["InstaPay", "Vodafone Cash", "Card", "Apple Pay"];
-// Mock payment selector shown on the order tracking page.
 function PaymentMock({ order, onPay }) {
   const [selectedMethod, setSelectedMethod] = useState("InstaPay");
   const [paying, setPaying] = useState(false);
@@ -18,7 +17,6 @@ function PaymentMock({ order, onPay }) {
       </div>
     );
   }
-  // Sends the mock payment request for the selected method.
   async function handlePay() {
     setPaying(true);
     setErrorMessage("");
@@ -35,7 +33,7 @@ function PaymentMock({ order, onPay }) {
       <div className="flex items-center justify-between gap-2 mb-4">
         <div>
           <h3 className="font-display text-lg font-extrabold text-ink">Pay for your order</h3>
-          <p className="text-xs text-muted">Demo mock payment · no real card or wallet needed.</p>
+          <p className="text-xs text-muted">Demo mock payment Â· no real card or wallet needed.</p>
         </div>
         <Badge variant="light">UNPAID</Badge>
       </div>

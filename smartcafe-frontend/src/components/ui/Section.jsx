@@ -1,4 +1,3 @@
-// Wraps a page block with an optional heading and custom className.
 function Section({ title, className = "", children }) {
   return (
     <section className={className}>

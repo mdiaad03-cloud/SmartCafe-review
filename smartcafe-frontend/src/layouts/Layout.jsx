@@ -1,10 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
-import { useSession } from "../context/SessionContext";
-// Main page shell with shared Navbar, page Outlet, and Footer.
-function Layout() {
-  const { tableNumber, cartCount } = useSession();
+function Layout({ tableNumber, cartCount }) {
   return (
     <div className="min-h-screen flex flex-col bg-cream">
       <Navbar tableNumber={tableNumber} cartCount={cartCount} />

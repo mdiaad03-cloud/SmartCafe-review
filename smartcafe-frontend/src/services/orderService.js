@@ -1,32 +1,21 @@
 import api from "./api";
-// Creates an order from the active table session's cart.
-export async function createOrder(tableId, signal) {
-  const response = await api.post(`/api/orders/create/${tableId}`, null, { signal });
+export async function createOrder(tableId) {
+  const response = await api.post(`/api/orders/create/${tableId}`);
   return response.data;
 }
-// Fetches all orders from the backend.
-export async function getOrders(signal) {
-  const response = await api.get("/api/orders", { signal });
+export async function getOrders() {
+  const response = await api.get("/api/orders");
   return response.data;
 }
-// Fetches all OrderItems for a specific order.
-export async function getOrderItems(orderId, signal) {
-  const response = await api.get(`/api/orders/${orderId}/items`, { signal });
+export async function getOrderItems(orderId) {
+  const response = await api.get(`/api/orders/${orderId}/items`);
   return response.data;
 }
-// Updates the status of an order.
-export async function updateOrderStatus(orderId, status, signal) {
-  const response = await api.put(`/api/orders/${orderId}/status`, null, {
-    params: { status },
-    signal,
-  });
+export async function updateOrderStatus(orderId, status) {
+  const response = await api.put(`/api/orders/${orderId}/status`, null, { params: { status } });
   return response.data;
 }
-// Records a mock payment for an order.
-export async function payOrder(orderId, method, signal) {
-  const response = await api.post(`/api/orders/${orderId}/pay`, null, {
-    params: { method },
-    signal,
-  });
+export async function payOrder(orderId, method) {
+  const response = await api.post(`/api/orders/${orderId}/pay`, null, { params: { method } });
   return response.data;
 }

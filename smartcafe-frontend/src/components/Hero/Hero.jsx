@@ -1,12 +1,11 @@
 import Badge from "../ui/Badge";
-// Amber hero banner with headline and two rotated studio drink photos clipped by the edge.
 function Hero({ leftDrinkImage, rightDrinkImage }) {
   return (
     <div className="container mt-2 mb-8">
       <div className="relative rounded-[32px] bg-brand px-6 py-8 sm:px-10 sm:py-10 md:px-12 md:py-11 overflow-hidden">
         <div className="max-w-xl relative z-10">
           <Badge variant="dark" className="text-[10px] tracking-[0.14em] uppercase px-3.5 py-1.5 mb-5">
-            SCAN · PICK · SIP TOGETHER
+            SCAN Â· PICK Â· SIP TOGETHER
           </Badge>
           <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-extrabold leading-[0.98] tracking-tight text-ink uppercase mb-4">
             THE MENU,

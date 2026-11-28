@@ -1,6 +1,7 @@
 package com.smartcafe.smartcafe.service;
-import java.time.*;
-import java.util.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 import com.smartcafe.smartcafe.model.Booking;
 import com.smartcafe.smartcafe.model.CafeTable;
 public interface BookingService {

@@ -1,10 +1,8 @@
-// Fake categories matching the backend Category shape for Step 1 visual preview.
 export const FAKE_CATEGORIES = [
   { id: 1, name: "Coffee" },
   { id: 2, name: "Tea" },
   { id: 3, name: "Refreshers" },
 ];
-// Fake drinks matching the backend MenuItem shape for Step 1 visual preview.
 export const FAKE_DRINKS = [
   {
     id: 1,
@@ -17,7 +15,7 @@ export const FAKE_DRINKS = [
   },
   {
     id: 2,
-    name: "V60 · Ethiopian Guji",
+    name: "V60 Â· Ethiopian Guji",
     price: 95,
     image: "",
     available: true,

@@ -1,6 +1,5 @@
 import Badge from "../ui/Badge";
 const STATUS_FLOW = ["PENDING", "PREPARING", "READY", "DELIVERED"];
-// Renders the cafe order queue newest first with items, payment badge, and status buttons.
 function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
   const sorted = [...orders].sort((a, b) => b.id - a.id);
   if (sorted.length === 0) {
@@ -14,7 +13,10 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
       {sorted.map((order) => {
         const items = orderItemsMap[order.id] || [];
-        const tableNum = order.tableSession?.cafeTable?.number || "-";
+        let tableNum = "-";
+        if (order.tableSession && order.tableSession.cafeTable) {
+          tableNum = order.tableSession.cafeTable.number;
+        }
         const paid = order.paymentStatus === "PAID";
         return (
           <div key={order.id} className="rounded-[24px] bg-white border border-line p-5 shadow-sm flex flex-col justify-between gap-4">
@@ -22,7 +24,7 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-coral">
-                    Order #{order.id} · Table {tableNum}
+                    Order #{order.id} Â· Table {tableNum}
                   </span>
                   <p className="font-display text-lg font-extrabold text-ink">{order.total} EGP</p>
                 </div>
@@ -36,7 +38,7 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
               <ul className="space-y-1.5 border-t border-dashed border-line pt-3 text-xs text-ink">
                 {items.map((item) => (
                   <li key={item.id} className="flex items-center justify-between">
-                    <span>{item.menuItem?.name} × {item.quantity}</span>
+                    <span>{item.menuItem ? item.menuItem.name : ""} Ã— {item.quantity}</span>
                     <span className="text-muted">{item.unitPrice * item.quantity} EGP</span>
                   </li>
                 ))}

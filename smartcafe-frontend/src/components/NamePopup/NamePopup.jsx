@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
-// Small popup asking the customer for their name before adding to the shared cart.
 function NamePopup({ isOpen, onSave, onClose }) {
   const [name, setName] = useState("");
+  const inputRef = useRef(null);
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isOpen]);
   if (!isOpen) {
     return null;
   }
-  // Submits a non-empty customer name.
   function handleSubmit(event) {
     event.preventDefault();
     if (!name.trim()) {
@@ -21,11 +25,11 @@ function NamePopup({ isOpen, onSave, onClose }) {
         <h3 className="font-display text-xl font-extrabold text-ink mb-1">Your name</h3>
         <p className="text-xs text-muted mb-4">So everyone at the table knows whose drink is whose.</p>
         <input
+          ref={inputRef}
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Mohamed"
-          autoFocus
           className="w-full rounded-2xl border border-line bg-cream px-4 py-2.5 text-sm text-ink outline-none focus:border-ink mb-4"
         />
         <div className="flex items-center justify-end gap-2">

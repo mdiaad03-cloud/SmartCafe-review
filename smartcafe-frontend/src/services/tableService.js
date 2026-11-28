@@ -1,21 +1,17 @@
 import api from "./api";
-// Fetches all cafe tables.
-export async function getTables(signal) {
-  const response = await api.get("/api/tables", { signal });
+export async function getTables() {
+  const response = await api.get("/api/tables");
   return response.data;
 }
-// Resolves a QR token to a cafe table.
-export async function getTableByToken(qrToken, signal) {
-  const response = await api.get(`/api/tables/${qrToken}`, { signal });
+export async function getTableByToken(qrToken) {
+  const response = await api.get(`/api/tables/${qrToken}`);
   return response.data;
 }
-// Starts an ACTIVE session for a table or returns the existing one.
-export async function startSession(tableId, signal) {
-  const response = await api.post(`/api/session/start/${tableId}`, null, { signal });
+export async function startSession(tableId) {
+  const response = await api.post(`/api/session/start/${tableId}`);
   return response.data;
 }
-// Gets the current ACTIVE session for a table.
-export async function getActiveSession(tableId, signal) {
-  const response = await api.get(`/api/session/active/${tableId}`, { signal });
+export async function getActiveSession(tableId) {
+  const response = await api.get(`/api/session/active/${tableId}`);
   return response.data;
 }

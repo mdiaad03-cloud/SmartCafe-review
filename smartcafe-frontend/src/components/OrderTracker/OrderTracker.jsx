@@ -1,6 +1,5 @@
 import { getDrinkImage } from "../../data/drinkImages";
 const STEPS = ["PENDING", "PREPARING", "READY", "DELIVERED"];
-// Displays live order status steps, order items, and total.
 function OrderTracker({ order, items = [] }) {
   const currentIndex = STEPS.indexOf(order.status);
   return (
@@ -28,14 +27,16 @@ function OrderTracker({ order, items = [] }) {
       </div>
       <div className="space-y-3 border-t border-dashed border-line pt-4 mb-6">
         {items.map((item) => {
-          const photo = item.menuItem?.image || getDrinkImage(item.menuItem?.name);
+          const itemName = item.menuItem ? item.menuItem.name : "";
+          const itemImage = item.menuItem ? item.menuItem.image : "";
+          const photo = itemImage || getDrinkImage(itemName);
           return (
             <div key={item.id} className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <img src={photo} alt={item.menuItem?.name} className="w-10 h-10 rounded-xl object-cover bg-cream" />
+                <img src={photo} alt={itemName} className="w-10 h-10 rounded-xl object-cover bg-cream" />
                 <div>
-                  <p className="text-sm font-semibold text-ink">{item.menuItem?.name}</p>
-                  <p className="text-xs text-muted">x{item.quantity} · {item.unitPrice} EGP</p>
+                  <p className="text-sm font-semibold text-ink">{itemName}</p>
+                  <p className="text-xs text-muted">x{item.quantity} Â· {item.unitPrice} EGP</p>
                 </div>
               </div>
               <span className="text-sm font-bold text-ink">{item.quantity * item.unitPrice} EGP</span>

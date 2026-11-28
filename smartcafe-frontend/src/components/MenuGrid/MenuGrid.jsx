@@ -1,5 +1,4 @@
 import ProductCard from "../ProductCard/ProductCard";
-// Responsive 1/2/3 column grid of menu drink cards.
 function MenuGrid({ menuItems, onAddToCart }) {
   if (menuItems.length === 0) {
     return (

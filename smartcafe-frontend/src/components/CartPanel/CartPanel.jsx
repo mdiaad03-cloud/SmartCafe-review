@@ -1,12 +1,11 @@
 import Button from "../ui/Button";
-import { getDrinkImage } from "../../data/drinkImages";
+import CartRow from "../CartRow/CartRow";
 const AVATAR_COLORS = [
   "bg-coral text-white",
   "bg-indigo-500 text-white",
   "bg-emerald-600 text-white",
   "bg-amber-500 text-white",
 ];
-// Shared table cart card shown on the right side on desktop and inside the mobile sheet.
 function CartPanel({ tableNumber, cartItems = [], onSendOrder, onRemoveItem, sending = false }) {
   const grouped = {};
   for (const item of cartItems) {
@@ -38,7 +37,7 @@ function CartPanel({ tableNumber, cartItems = [], onSendOrder, onRemoveItem, sen
         </div>
       </div>
       <p className="text-xs text-muted mb-5">
-        {people.length > 0 ? `${people.length} people adding from their phones · updates live` : "Nothing yet. Tap + on a drink."}
+        {people.length > 0 ? `${people.length} people adding from their phones Â· updates live` : "Nothing yet. Tap + on a drink."}
       </p>
       {cartItems.length === 0 ? (
         <div className="py-8 text-center text-sm text-muted border-t border-dashed border-line">
@@ -61,31 +60,9 @@ function CartPanel({ tableNumber, cartItems = [], onSendOrder, onRemoveItem, sen
                   <span className="text-xs font-semibold text-muted">{personTotal} EGP</span>
                 </div>
                 <div className="space-y-2.5">
-                  {items.map((item) => {
-                    const photo = item.menuItem.image || getDrinkImage(item.menuItem.name);
-                    return (
-                      <div key={item.id} className="flex items-center justify-between gap-2.5">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <img src={photo} alt={item.menuItem.name} className="w-9 h-9 rounded-lg object-cover bg-cream shrink-0" />
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold text-ink truncate">{item.menuItem.name}</p>
-                            {item.note && (
-                              <p className="text-[11px] text-muted truncate">{item.note}</p>
-                            )}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0 text-xs">
-                          <span className="text-muted">x{item.quantity}</span>
-                          <span className="font-bold text-ink">{item.quantity * item.menuItem.price}</span>
-                          {onRemoveItem && (
-                            <button type="button" onClick={() => onRemoveItem(item.id)} aria-label={`Remove ${item.menuItem.name}`} className="text-muted hover:text-coral text-xs px-1 cursor-pointer">
-                              ✕
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                  {items.map((item) => (
+                    <CartRow key={item.id} item={item} onRemoveItem={onRemoveItem} />
+                  ))}
                 </div>
               </div>
             );
@@ -101,7 +78,7 @@ function CartPanel({ tableNumber, cartItems = [], onSendOrder, onRemoveItem, sen
             </div>
           </div>
           <Button variant="primary" onClick={onSendOrder} disabled={sending} className="w-full mt-2 disabled:opacity-60">
-            {sending ? "Sending..." : "Send order to the bar →"}
+            {sending ? "Sending..." : "Send order to the bar â†’"}
           </Button>
         </div>
       )}

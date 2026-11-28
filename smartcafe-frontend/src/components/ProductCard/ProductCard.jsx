@@ -9,7 +9,6 @@ const TILE_COLORS = [
   "bg-sky",
   "bg-mint",
 ];
-// Single drink card with consistent 4:5 photo, top-left badge on top, and + button.
 function ProductCard({ item, colorIndex = 0, onAddToCart }) {
   const tileBg = TILE_COLORS[colorIndex % TILE_COLORS.length];
   const photo = item.image || getDrinkImage(item.name);

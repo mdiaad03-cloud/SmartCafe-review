@@ -1,4 +1,3 @@
-// Reusable button with early return per variant.
 function Button({ variant = "primary", children, className = "", ...props }) {
   if (variant === "dark") {
     return (

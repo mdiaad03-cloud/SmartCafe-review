@@ -1,4 +1,3 @@
-// Small pill badge with early return per variant.
 function Badge({ variant = "dark", children, className = "" }) {
   if (variant === "light") {
     return (
