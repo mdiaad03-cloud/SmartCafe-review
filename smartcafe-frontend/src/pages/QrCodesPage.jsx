@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { QRCodeCanvas } from "qrcode.react";
 import { getTables } from "../services/tableService";
 import Section from "../components/ui/Section";
@@ -66,7 +67,9 @@ function QrCodesPage() {
                   <div className="p-3 bg-cream rounded-2xl mb-4">
                     <QRCodeCanvas id={`qr-table-${table.number}`} value={targetUrl} size={180} includeMargin />
                   </div>
-                  <p className="text-[11px] text-muted break-all mb-4">{targetUrl}</p>
+                  <Link to={`/table/${table.qrToken}`} className="text-[11px] font-semibold text-coral underline break-all mb-4">
+                    {targetUrl}
+                  </Link>
                   <Button variant="primary" onClick={() => handleDownloadPng(table.number)} className="w-full py-2 text-xs">
                     Download PNG
                   </Button>

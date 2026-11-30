@@ -7,7 +7,7 @@ import icedAmericano from "../assets/drinks/iced-americano.jpg";
 import defaultDrink from "../assets/drinks/default-drink.jpg";
 const drinkImages = {
   "iced spanish latte": icedSpanishLatte,
-  "v60 Â· ethiopian guji": v60EthiopianGuji,
+  "v60 · ethiopian guji": v60EthiopianGuji,
   "karkadeh berry cooler": karkadehBerryCooler,
   "iced matcha latte": icedMatchaLatte,
   "fresh mango cooler": freshMangoCooler,
@@ -20,5 +20,11 @@ export function getDrinkImage(name) {
   }
   const key = name.trim().toLowerCase();
   return drinkImages[key] || defaultDrink;
+}
+export function resolveDrinkImage(item) {
+  if (item && item.image && (item.image.startsWith("http") || item.image.startsWith("/"))) {
+    return item.image;
+  }
+  return getDrinkImage(item ? item.name : "");
 }
 export default drinkImages;

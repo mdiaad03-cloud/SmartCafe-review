@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Button from "../ui/Button";
 import CartRow from "../CartRow/CartRow";
 const AVATAR_COLORS = [
@@ -40,8 +41,13 @@ function CartPanel({ tableNumber, cartItems = [], onSendOrder, onRemoveItem, sen
         {people.length > 0 ? `${people.length} people adding from their phones Â· updates live` : "Nothing yet. Tap + on a drink."}
       </p>
       {cartItems.length === 0 ? (
-        <div className="py-8 text-center text-sm text-muted border-t border-dashed border-line">
-          Nothing yet. Tap + on a drink.
+        <div className="py-8 text-center text-sm text-muted border-t border-dashed border-line space-y-3">
+          <p>Nothing yet. Tap + on a drink.</p>
+          {!tableNumber && (
+            <Link to="/dashboard/qr" className="inline-block text-xs font-semibold text-coral underline">
+              Pick a table QR code →
+            </Link>
+          )}
         </div>
       ) : (
         <div className="space-y-4">

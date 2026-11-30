@@ -1,6 +1,6 @@
-import { getDrinkImage } from "../../data/drinkImages";
+import { resolveDrinkImage } from "../../data/drinkImages";
 function CartRow({ item, onRemoveItem }) {
-  const photo = item.menuItem.image || getDrinkImage(item.menuItem.name);
+  const photo = resolveDrinkImage(item.menuItem);
   return (
     <div className="flex items-center justify-between gap-2.5">
       <div className="flex items-center gap-2.5 min-w-0">

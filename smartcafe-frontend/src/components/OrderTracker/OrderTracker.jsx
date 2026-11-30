@@ -1,4 +1,4 @@
-import { getDrinkImage } from "../../data/drinkImages";
+import { resolveDrinkImage } from "../../data/drinkImages";
 const STEPS = ["PENDING", "PREPARING", "READY", "DELIVERED"];
 function OrderTracker({ order, items = [] }) {
   const currentIndex = STEPS.indexOf(order.status);
@@ -28,8 +28,7 @@ function OrderTracker({ order, items = [] }) {
       <div className="space-y-3 border-t border-dashed border-line pt-4 mb-6">
         {items.map((item) => {
           const itemName = item.menuItem ? item.menuItem.name : "";
-          const itemImage = item.menuItem ? item.menuItem.image : "";
-          const photo = itemImage || getDrinkImage(itemName);
+          const photo = resolveDrinkImage(item.menuItem);
           return (
             <div key={item.id} className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">

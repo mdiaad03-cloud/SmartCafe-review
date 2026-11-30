@@ -1,6 +1,6 @@
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
-import { getDrinkImage } from "../../data/drinkImages";
+import { resolveDrinkImage } from "../../data/drinkImages";
 const TILE_COLORS = [
   "bg-peach",
   "bg-sand",
@@ -11,7 +11,7 @@ const TILE_COLORS = [
 ];
 function ProductCard({ item, colorIndex = 0, onAddToCart }) {
   const tileBg = TILE_COLORS[colorIndex % TILE_COLORS.length];
-  const photo = item.image || getDrinkImage(item.name);
+  const photo = resolveDrinkImage(item);
   return (
     <div className="flex flex-col">
       <div className={`relative rounded-[24px] ${tileBg} aspect-[4/5] overflow-hidden`}>
