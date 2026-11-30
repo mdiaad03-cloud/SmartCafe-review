@@ -1,8 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
-function Navbar({ tableNumber, cartCount = 0 }) {
+function Navbar({ tableNumber, cartCount = 0, onOpenScanner }) {
   return (
     <header className="bg-cream py-4">
-      <div className="container flex items-center justify-between gap-3">
+      <div className="container flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-6 md:gap-8">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-xl bg-coral flex items-center justify-center text-white">
@@ -31,9 +31,12 @@ function Navbar({ tableNumber, cartCount = 0 }) {
           </nav>
         </div>
         <div className="flex items-center gap-2">
+          <button type="button" onClick={onOpenScanner} className="inline-flex items-center gap-1.5 rounded-full bg-coral text-white text-xs font-semibold px-3.5 py-2 cursor-pointer hover:opacity-95">
+            Scan QR
+          </button>
           <div className="inline-flex items-center gap-2 rounded-full bg-ink text-white text-xs font-medium px-3 py-2">
             <span className="w-2 h-2 rounded-full bg-live" />
-            <span>{tableNumber ? `Table ${tableNumber} Â· Live` : "No table"}</span>
+            <span>{tableNumber ? `Table ${tableNumber} · Live` : "No table"}</span>
           </div>
           <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-white text-xs font-medium px-3.5 py-2">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -41,10 +44,24 @@ function Navbar({ tableNumber, cartCount = 0 }) {
               <path d="M3 6h18" />
               <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
-            <span>Table order Â· {cartCount}</span>
+            <span>Table order · {cartCount}</span>
           </div>
         </div>
       </div>
+      <nav className="container flex md:hidden items-center gap-5 text-xs font-semibold pt-3">
+        <NavLink to="/" end className={({ isActive }) => isActive ? "text-ink border-b-2 border-coral pb-0.5" : "text-muted"}>
+          Menu
+        </NavLink>
+        <NavLink to="/booking" className={({ isActive }) => isActive ? "text-ink border-b-2 border-coral pb-0.5" : "text-muted"}>
+          Booking
+        </NavLink>
+        <NavLink to="/dashboard" className={({ isActive }) => isActive ? "text-ink border-b-2 border-coral pb-0.5" : "text-muted"}>
+          Dashboard
+        </NavLink>
+        <NavLink to="/dashboard/qr" className={({ isActive }) => isActive ? "text-ink border-b-2 border-coral pb-0.5" : "text-muted"}>
+          QR Codes
+        </NavLink>
+      </nav>
     </header>
   );
 }
