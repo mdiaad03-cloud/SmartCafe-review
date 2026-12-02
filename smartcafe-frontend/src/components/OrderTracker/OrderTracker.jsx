@@ -1,7 +1,9 @@
 import { resolveDrinkImage } from "../../data/drinkImages";
+import { calculateCartTotals } from "../../utils/pricing";
 const STEPS = ["PENDING", "PREPARING", "READY", "DELIVERED"];
 function OrderTracker({ order, items = [] }) {
   const currentIndex = STEPS.indexOf(order.status);
+  const { subtotal, service } = calculateCartTotals(items);
   return (
     <div className="rounded-[28px] bg-white border border-line p-6 sm:p-8 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -35,7 +37,7 @@ function OrderTracker({ order, items = [] }) {
                 <img src={photo} alt={itemName} className="w-10 h-10 rounded-xl object-cover bg-cream" />
                 <div>
                   <p className="text-sm font-semibold text-ink">{itemName}</p>
-                  <p className="text-xs text-muted">x{item.quantity} Â· {item.unitPrice} EGP</p>
+                  <p className="text-xs text-muted">x{item.quantity} · {item.unitPrice} EGP</p>
                 </div>
               </div>
               <span className="text-sm font-bold text-ink">{item.quantity * item.unitPrice} EGP</span>
@@ -43,9 +45,23 @@ function OrderTracker({ order, items = [] }) {
           );
         })}
       </div>
-      <div className="flex items-center justify-between border-t border-line pt-4 font-display text-lg font-extrabold text-ink">
-        <span>Total</span>
-        <span>{order.total} EGP</span>
+      <div className="border-t border-line pt-4 space-y-1.5">
+        {items.length > 0 && (
+          <>
+            <div className="flex items-center justify-between text-xs text-muted">
+              <span>Subtotal</span>
+              <span>{subtotal} EGP</span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-muted">
+              <span>Service 12%</span>
+              <span>{service} EGP</span>
+            </div>
+          </>
+        )}
+        <div className="flex items-center justify-between font-display text-lg font-extrabold text-ink">
+          <span>Total</span>
+          <span>{order.total} EGP</span>
+        </div>
       </div>
     </div>
   );

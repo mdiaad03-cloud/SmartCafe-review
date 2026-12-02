@@ -15,7 +15,7 @@ export const FAKE_DRINKS = [
   },
   {
     id: 2,
-    name: "V60 Â· Ethiopian Guji",
+    name: "V60 · Ethiopian Guji",
     price: 95,
     image: "",
     available: true,

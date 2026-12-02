@@ -7,8 +7,10 @@ import ProductCard from "../components/ProductCard/ProductCard";
 import CartPanel from "../components/CartPanel/CartPanel";
 import DashboardOrders from "../components/DashboardOrders/DashboardOrders";
 import PaymentMock from "../components/PaymentMock/PaymentMock";
+import QrScannerModal from "../components/QrScannerModal/QrScannerModal";
 import MenuPage from "../pages/MenuPage";
 import BookingPage from "../pages/BookingPage";
+import { calculateCartTotals } from "../utils/pricing";
 import * as menuService from "../services/menuService";
 import * as tableService from "../services/tableService";
 import * as cartService from "../services/cartService";
@@ -204,5 +206,43 @@ describe("Smart Cafe Frontend Tests", () => {
     const decoded = jsQR(rgba, dim, dim);
     expect(decoded).not.toBeNull();
     expect(decoded.data).toBe(targetUrl);
+  });
+  it("calculateCartTotals computes 12% service matching order total", () => {
+    const items = [
+      { quantity: 2, menuItem: { price: 85 } },
+      { quantity: 1, menuItem: { price: 40 } },
+    ];
+    const result = calculateCartTotals(items);
+    expect(result.subtotal).toBe(210);
+    expect(result.service).toBe(25);
+    expect(result.total).toBe(235);
+  });
+  it("QrScannerModal handles permission denied and no camera", async () => {
+    tableService.getTables.mockResolvedValue([]);
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn().mockRejectedValue({ name: "NotAllowedError" }) },
+    });
+    const { rerender } = render(
+      <MemoryRouter>
+        <QrScannerModal isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(screen.getByText(/Camera permission denied/)).toBeInTheDocument());
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn().mockRejectedValue({ name: "NotFoundError" }) },
+    });
+    rerender(
+      <MemoryRouter>
+        <QrScannerModal isOpen={false} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    rerender(
+      <MemoryRouter>
+        <QrScannerModal isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(screen.getByText(/No camera found/)).toBeInTheDocument());
   });
 });

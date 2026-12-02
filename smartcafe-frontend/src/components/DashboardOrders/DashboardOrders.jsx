@@ -10,12 +10,13 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
     );
   }
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
       {sorted.map((order) => {
         const items = orderItemsMap[order.id] || [];
         let tableNum = "-";
         if (order.tableSession && order.tableSession.cafeTable) {
-          tableNum = order.tableSession.cafeTable.number;
+          const t = order.tableSession.cafeTable;
+          tableNum = t.number > 0 ? t.number : t.id;
         }
         const paid = order.paymentStatus === "PAID";
         return (
@@ -24,7 +25,7 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-coral">
-                    Order #{order.id} Â· Table {tableNum}
+                    Order #{order.id} · Table {tableNum}
                   </span>
                   <p className="font-display text-lg font-extrabold text-ink">{order.total} EGP</p>
                 </div>
@@ -38,7 +39,7 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
               <ul className="space-y-1.5 border-t border-dashed border-line pt-3 text-xs text-ink">
                 {items.map((item) => (
                   <li key={item.id} className="flex items-center justify-between">
-                    <span>{item.menuItem ? item.menuItem.name : ""} Ã— {item.quantity}</span>
+                    <span>{item.menuItem ? item.menuItem.name : ""} × {item.quantity}</span>
                     <span className="text-muted">{item.unitPrice * item.quantity} EGP</span>
                   </li>
                 ))}
@@ -51,7 +52,7 @@ function DashboardOrders({ orders = [], orderItemsMap = {}, onUpdateStatus }) {
                   type="button"
                   onClick={() => onUpdateStatus(order.id, step)}
                   disabled={order.status === step}
-                  className={`rounded-full text-[11px] font-semibold px-3 py-1.5 border cursor-pointer transition ${order.status === step ? "bg-ink text-white border-ink" : "bg-cream text-ink border-line hover:border-ink/40"}`}
+                  className={`rounded-full min-h-[44px] text-[11px] font-semibold px-3.5 py-2 border cursor-pointer transition ${order.status === step ? "bg-ink text-white border-ink" : "bg-cream text-ink border-line hover:border-ink/40"}`}
                 >
                   {step}
                 </button>

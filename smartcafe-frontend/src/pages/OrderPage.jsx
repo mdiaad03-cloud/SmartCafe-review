@@ -60,7 +60,7 @@ function OrderPage() {
     <div className="container py-8 max-w-2xl">
       <div className="mb-4">
         <Link to="/" className="text-xs font-semibold text-muted hover:text-ink">
-          â† Back to menu
+          ← Back to menu
         </Link>
       </div>
       <Section>

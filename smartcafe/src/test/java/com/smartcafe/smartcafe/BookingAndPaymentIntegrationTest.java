@@ -45,6 +45,9 @@ public class BookingAndPaymentIntegrationTest {
         mockMvc.perform(get("/api/tables"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))));
+        mockMvc.perform(get("/api/tables/invalid-qr-token"))
+            .andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.error").value("Table not found"));
         String bookingJson="{\"customerName\":\"Mohamed\",\"phone\":\"01000000000\",\"bookingDate\":\"2026-12-01\",\"startTime\":\"18:00:00\",\"endTime\":\"20:00:00\",\"partySize\":3}";
         String created=mockMvc.perform(post("/api/bookings/create/"+table.getId())
                 .contentType(MediaType.APPLICATION_JSON)

@@ -13,10 +13,10 @@ function BookingList({ bookings = [], onCancelBooking }) {
         <div key={booking.id} className="rounded-2xl bg-white border border-line p-4 flex items-center justify-between gap-3">
           <div>
             <p className="font-display text-sm font-bold text-ink">
-              {booking.customerName} Â· Table {booking.cafeTable ? booking.cafeTable.number : "-"}
+              {booking.customerName} · Table {booking.cafeTable ? booking.cafeTable.number : "-"}
             </p>
             <p className="text-xs text-muted">
-              {booking.bookingDate} Â· {booking.startTime}â€“{booking.endTime} Â· {booking.partySize} people
+              {booking.bookingDate} · {booking.startTime}–{booking.endTime} · {booking.partySize} people
             </p>
           </div>
           <div className="flex items-center gap-2">

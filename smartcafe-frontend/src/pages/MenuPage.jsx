@@ -45,7 +45,7 @@ function MenuPage({
   }
   return (
     <div className="pb-24 lg:pb-0">
-      <Hero leftDrinkImage={getDrinkImage("V60 Â· Ethiopian Guji")} rightDrinkImage={getDrinkImage("Karkadeh Berry Cooler")} />
+      <Hero leftDrinkImage={getDrinkImage("V60 · Ethiopian Guji")} rightDrinkImage={getDrinkImage("Karkadeh Berry Cooler")} />
       <div className="container grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
         <MenuSection
           categories={categories}

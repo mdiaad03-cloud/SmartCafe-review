@@ -22,30 +22,30 @@ function QrCodesPage() {
     }
     loadTables();
   }, []);
-  function handleDownloadPng(tableNumber) {
-    const canvas = document.getElementById(`qr-table-${tableNumber}`);
+  function handleDownloadPng(tableLabel) {
+    const canvas = document.getElementById(`qr-table-${tableLabel}`);
     if (!canvas) {
       return;
     }
     const link = document.createElement("a");
-    link.download = `table-${tableNumber}-qr.png`;
+    link.download = `table-${tableLabel}-qr.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
   if (status === "loading") {
-    return <div className="container py-12 text-sm text-muted">Loading table QR codes...</div>;
+    return <div className="w-full px-4 sm:px-6 lg:px-8 py-12 text-sm text-muted">Loading table QR codes...</div>;
   }
   if (status === "error") {
-    return <div className="container py-12 text-sm text-coral">{errorMessage}</div>;
+    return <div className="w-full px-4 sm:px-6 lg:px-8 py-12 text-sm text-coral">{errorMessage}</div>;
   }
   return (
-    <div className="container py-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-ink">Table QR Codes</h1>
           <p className="text-sm text-muted">Print or download a QR code for each table.</p>
         </div>
-        <Button variant="dark" onClick={() => window.print()}>
+        <Button variant="dark" onClick={() => window.print()} className="min-h-[44px]">
           Print all
         </Button>
       </div>
@@ -55,22 +55,23 @@ function QrCodesPage() {
             No tables found. Add a table in the backend first.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {tables.map((table) => {
+              const label = table.number > 0 ? table.number : table.id;
               const targetUrl = `${publicUrl}/table/${table.qrToken}`;
               return (
                 <div key={table.id} className="rounded-[24px] bg-white border border-line p-6 flex flex-col items-center text-center shadow-sm">
                   <span className="text-xs font-bold uppercase tracking-wider text-coral mb-1">
-                    Table {table.number}
+                    Table {label}
                   </span>
-                  <p className="text-xs text-muted mb-4">{table.seats} seats Â· {table.status}</p>
+                  <p className="text-xs text-muted mb-4">{table.seats} seats · {table.status}</p>
                   <div className="p-3 bg-cream rounded-2xl mb-4">
-                    <QRCodeCanvas id={`qr-table-${table.number}`} value={targetUrl} size={180} includeMargin />
+                    <QRCodeCanvas id={`qr-table-${label}`} value={targetUrl} size={180} includeMargin />
                   </div>
-                  <Link to={`/table/${table.qrToken}`} className="text-[11px] font-semibold text-coral underline break-all mb-4">
+                  <Link to={`/table/${table.qrToken}`} className="inline-flex items-center min-h-[44px] text-[11px] font-semibold text-coral underline break-all mb-3">
                     {targetUrl}
                   </Link>
-                  <Button variant="primary" onClick={() => handleDownloadPng(table.number)} className="w-full py-2 text-xs">
+                  <Button variant="primary" onClick={() => handleDownloadPng(label)} className="w-full min-h-[44px] py-2 text-xs">
                     Download PNG
                   </Button>
                 </div>

@@ -57,21 +57,21 @@ function DashboardPage() {
     }
   }
   if (status === "loading") {
-    return <div className="container py-16 text-sm text-muted">Loading dashboard...</div>;
+    return <div className="w-full px-4 sm:px-6 lg:px-8 py-16 text-sm text-muted">Loading dashboard...</div>;
   }
   if (status === "error") {
-    return <div className="container py-16 text-sm text-coral">{errorMessage}</div>;
+    return <div className="w-full px-4 sm:px-6 lg:px-8 py-16 text-sm text-coral">{errorMessage}</div>;
   }
   const activeTables = tables.filter((t) => t.status === "OCCUPIED");
   return (
-    <div className="container py-8 space-y-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-ink">Cafe Dashboard</h1>
           <p className="text-sm text-muted">Live orders, active tables, and table QR codes.</p>
         </div>
-        <Link to="/dashboard/qr" className="rounded-full bg-ink text-white text-xs font-semibold px-4 py-2.5">
-          Table QR Codes â†’
+        <Link to="/dashboard/qr" className="inline-flex items-center min-h-[44px] rounded-full bg-ink text-white text-xs font-semibold px-4">
+          Table QR Codes →
         </Link>
       </div>
       {errorMessage && <p className="text-xs text-coral">{errorMessage}</p>}

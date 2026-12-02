@@ -17,7 +17,7 @@ function CartRow({ item, onRemoveItem }) {
         <span className="font-bold text-ink">{item.quantity * item.menuItem.price}</span>
         {onRemoveItem && (
           <button type="button" onClick={() => onRemoveItem(item.id)} aria-label={`Remove ${item.menuItem.name}`} className="text-muted hover:text-coral text-xs px-1 cursor-pointer">
-            âœ•
+            ✕
           </button>
         )}
       </div>

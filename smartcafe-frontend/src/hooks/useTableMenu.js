@@ -30,7 +30,8 @@ export function useTableMenu({ qrToken, session, onSaveSession, customerName, on
         if (qrToken) {
           const table = await getTableByToken(qrToken);
           const started = await startSession(table.id);
-          onSaveSession({ sessionId: started.id, tableId: table.id, tableNumber: table.number, qrToken: table.qrToken });
+          const displayNum = table.number > 0 ? table.number : table.id;
+          onSaveSession({ sessionId: started.id, tableId: table.id, tableNumber: displayNum, qrToken: table.qrToken });
           const cart = await getCart(started.id);
           setCartItems(cart);
           onCartCountChange(countCartItems(cart));

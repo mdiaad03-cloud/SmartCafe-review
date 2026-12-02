@@ -27,10 +27,11 @@ public class OrderServiceImpl implements OrderService{
         if(cartItems.isEmpty()){
             throw new RuntimeException("cart is empty");
         }
-        double total=0;
+        double subtotal=0;
         for(CartItem cartItem:cartItems){
-            total+=cartItem.getQuantity()*cartItem.getMenuItem().getPrice();
+            subtotal+=cartItem.getQuantity()*cartItem.getMenuItem().getPrice();
         }
+        double total=subtotal+Math.round(subtotal*0.12);
         Order order=new Order();
         order.setTableSession(tableSession);
         order.setStatus("PENDING");
