@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
 [![Vitest](https://img.shields.io/badge/Vitest-10%2F10%20Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![JUnit 5](https://img.shields.io/badge/Maven%20Tests-24%2F24%20Passing-25A162?style=for-the-badge&logo=junit5&logoColor=white)](https://junit.org/junit5/)
+[![JUnit 5](https://img.shields.io/badge/Maven%20Tests-25%2F25%20Passing-25A162?style=for-the-badge&logo=junit5&logoColor=white)](https://junit.org/junit5/)
 
 **A full-stack cafe ordering & operations platform where guests scan a physical table QR code, order together in a real-time shared table cart, pay digitally, and track kitchen prep — paired with a full-width Barista Dashboard, Table Reservations, and printable QR generator.**
 
@@ -271,7 +271,8 @@ Base URL: `http://localhost:8080`
 | **Frontend** | React 19, Vite 8, React Router DOM v7, Tailwind CSS v4 (`@tailwindcss/vite`), Axios |
 | **QR Tooling** | `jsqr` (client-side frame & image decoding), `qrcode` & `qrcode.react` (real QR generation) |
 | **Backend** | Java 17 (Eclipse Temurin), Spring Boot 4.2.0 (`webmvc`, `data-jpa`, `validation`, `thymeleaf`), Lombok |
-| **Database** | Microsoft SQL Server (`mssql-jdbc`) in runtime; H2 in-memory database for integration tests |
+| **Database** | Microsoft SQL Server (`mssql-jdbc`) locally, PostgreSQL (`postgresql`) in `prod` profile, H2 in-memory for tests |
+| **Deployment** | Multi-stage Docker (`Dockerfile`), Render Blueprint (`render.yaml`), Vercel SPA (`vercel.json`) |
 | **QA & Linting** | JUnit 5, Spring MockMvc, Vitest 5, React Testing Library, `jsdom`, `oxlint` |
 
 ---
@@ -280,26 +281,32 @@ Base URL: `http://localhost:8080`
 
 ```text
 smartcafe/
+├── render.yaml                            # Render Blueprint (PostgreSQL + Docker API)
 ├── docs/                                  # Showcase screenshots used in README
 │   ├── barista-dashboard.png
 │   ├── menu-storefront.png
 │   └── qr-codes.png
 ├── qr-codes/                              # Exported printable PNG QR codes per table
 ├── smartcafe/                             # Spring Boot 4.2.0 Backend (Java 17)
+│   ├── Dockerfile                         # Multi-stage JDK 17 build → non-root JRE 17 image
+│   ├── .dockerignore
 │   ├── pom.xml
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/smartcafe/smartcafe/
-│       │   │   ├── config/                # CorsConfig & GlobalExceptionHandler
+│       │   │   ├── config/                # CorsConfig, GlobalExceptionHandler & ProdDataSeeder
 │       │   │   ├── controller/            # 7 REST Controllers
 │       │   │   ├── model/                 # 8 JPA Entities
 │       │   │   ├── repository/            # Spring Data JPA Repositories
 │       │   │   └── service/               # Interfaces & ServiceImpl business logic
 │       │   └── resources/
-│       │       └── application.properties.example
-│       └── test/                          # 24 JUnit 5 unit & H2 MockMvc integration tests
+│       │       ├── application.properties.example
+│       │       └── application-prod.properties
+│       └── test/                          # 25 JUnit 5 unit & H2 MockMvc integration tests
 └── smartcafe-frontend/                    # React 19 + Vite 8 + Tailwind v4 Frontend
     ├── .env.example
+    ├── .vercelignore
+    ├── vercel.json                        # SPA rewrite rules for Vercel deep links
     ├── package.json
     ├── vite.config.js
     └── src/
@@ -362,11 +369,19 @@ npm run dev -- --host 0.0.0.0 --port 5173
 | `/dashboard` | Barista order queue, active tables & bookings |
 | `/dashboard/qr` | Printable & downloadable table QR codes |
 
+### 5. Cloud Deployment (`prod` Profile + Docker + Vercel)
+- **Backend (`smartcafe/Dockerfile` & `render.yaml`)**:
+  - Uses Spring Boot `prod` profile (`application-prod.properties`) with PostgreSQL JDBC (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, or `SPRING_DATASOURCE_URL`), respects `$PORT`, enables wildcard HTTPS CORS for Vercel/Netlify/Render/Railway via `APP_CORS_ALLOWED_ORIGINS`, and auto-seeds all 7 categories, 21 items, and 4 tables (`ProdDataSeeder`) when deployed on an empty PostgreSQL database.
+  - Deploy 1-click on **Render** using the root `render.yaml` Blueprint (`smartcafe-db` PostgreSQL + `smartcafe-api` Docker web service), or on **Railway** pointing root directory to `smartcafe`.
+- **Frontend (`smartcafe-frontend/vercel.json`)**:
+  - Includes SPA fallback rewrites for `/table/:qrToken`, `/dashboard`, `/dashboard/qr`, `/booking`, and `/order/:orderId`.
+  - Set `VITE_API_BASE_URL` to your deployed HTTPS backend URL during build/deployment (`QrCodesPage` falls back automatically to `window.location.origin`).
+
 ---
 
 ## 🧪 Testing & Verification
 
-### Backend — `24 / 24` Passing (Maven Surefire + H2)
+### Backend — `25 / 25` Passing (Maven Surefire + H2)
 ```powershell
 cd smartcafe
 .\mvnw.cmd test
@@ -381,6 +396,7 @@ cd smartcafe
 | `SmartCafeFlowIntegrationTest` | Full E2E flow via H2 (`session → cart → order → clear`) | 1 / 1 |
 | `OrderEndpointsIntegrationTest` | Orders & status update endpoints via MockMvc | 1 / 1 |
 | `BookingAndPaymentIntegrationTest` | Tables, bookings, mock payment & bad QR 4xx handling | 1 / 1 |
+| `ProdDataSeederTest` | `prod` profile automatic seeding (7 categories, 21 items, 4 tables) | 1 / 1 |
 | `SmartcafeApplicationTests` | Spring context load check | 1 / 1 |
 
 ### Frontend — `10 / 10` Passing (Vitest), Build & Lint Clean

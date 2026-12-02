@@ -8,7 +8,8 @@ function QrCodesPage() {
   const [status, setStatus] = useState("loading");
   const [tables, setTables] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
-  const publicUrl = import.meta.env.VITE_PUBLIC_URL || "http://localhost:5173";
+  const fallbackOrigin = typeof window !== "undefined" ? window.location.origin : "http://localhost:5173";
+  const publicUrl = import.meta.env.VITE_PUBLIC_URL || fallbackOrigin;
   useEffect(() => {
     async function loadTables() {
       try {
