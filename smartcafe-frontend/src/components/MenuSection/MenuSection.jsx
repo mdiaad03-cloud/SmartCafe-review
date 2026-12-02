@@ -21,7 +21,7 @@ function MenuSection({
   });
   return (
     <Section>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
         <CategoryPills
           categories={categories}
           activeCategory={activeCategory}
@@ -32,9 +32,9 @@ function MenuSection({
           type="search"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search drinks..."
-          aria-label="Search drinks"
-          className="rounded-full bg-white border border-line px-4 py-2 text-xs text-ink outline-none focus:border-ink sm:w-48"
+          placeholder="Search menu..."
+          aria-label="Search menu"
+          className="rounded-full bg-white border border-line px-4 py-2 text-xs text-ink outline-none focus:border-ink w-full sm:w-48 shrink-0"
         />
       </div>
       {errorMessage && (
